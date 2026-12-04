@@ -44,8 +44,12 @@
     chips.forEach(function (ch) {
       var on = ch.getAttribute("data-target") === id;
       ch.setAttribute("aria-selected", on ? "true" : "false");
-      if (on && ch.scrollIntoView) {
-        try { ch.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); } catch (e) {}
+      if (on && ch.parentElement && ch.parentElement.scrollTo) {
+        try {
+          var wr = ch.parentElement.getBoundingClientRect(), cr = ch.getBoundingClientRect();
+          var left = ch.parentElement.scrollLeft + (cr.left - wr.left) - (wr.width - cr.width) / 2;
+          ch.parentElement.scrollTo({ left: left, behavior: "smooth" });
+        } catch (e) {}
       }
     });
     var active = document.getElementById(id);
@@ -235,4 +239,11 @@
 
   /* ── boot ──────────────────────────────────────────── */
   show(fromHash(), false);
+
+  /* A chapter hash makes the browser jump to the section after load;
+     pull the page back to the top so the chapter hero is not cut off. */
+  if (ids().indexOf((location.hash || "").slice(1)) > -1) {
+    window.addEventListener("load", function () { window.scrollTo(0, 0); });
+    setTimeout(function () { window.scrollTo(0, 0); }, 120);
+  }
 })();
