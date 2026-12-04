@@ -140,6 +140,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 14px 90px; }
   letter-spacing: -.03em; font-weight: 800;
 }
 .hero .big { font-size: 34px; line-height: 1; display: block; margin-bottom: 8px; }
+.flag { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
 .hero p { margin: 6px 0 0; color: var(--ink-2); font-size: 14.5px; }
 .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 .meta span {
