@@ -50,7 +50,7 @@
     });
     var active = document.getElementById(id);
     var title = active ? active.getAttribute("data-title") : null;
-    document.title = (title ? title + " · " : "") + "여행 노트";
+    document.title = (title ? title + " · " : "") + "꿈의 여행";
     if (push !== false) {
       var h = id === "home" ? "" : "#" + id;
       if (location.hash !== h) history.replaceState(null, "", h || location.pathname + location.search);
