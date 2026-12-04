@@ -10,7 +10,9 @@
   --line: #e3d8c6;
   --line-2: #efe7d9;
   --acc: #2f6b5f;
+  --acc-soft: rgba(47, 107, 95, .12);
   --acc-soft: color-mix(in srgb, var(--acc) 12%, transparent);
+  --acc-ink: #245749;
   --acc-ink: color-mix(in srgb, var(--acc) 78%, #000 22%);
   --shadow: 0 1px 2px rgba(70, 52, 26, .05), 0 8px 22px -14px rgba(70, 52, 26, .28);
   --radius: 16px;
@@ -30,7 +32,9 @@ html[data-theme="dark"] {
   --line: #303740;
   --line-2: #272d34;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 26px -16px rgba(0, 0, 0, .8);
+  --acc-soft: rgba(255, 255, 255, .12);
   --acc-soft: color-mix(in srgb, var(--acc) 22%, transparent);
+  --acc-ink: #9fd8c6;
   --acc-ink: color-mix(in srgb, var(--acc) 55%, #fff 45%);
 }
 
@@ -57,6 +61,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
 /* ── header ─────────────────────────────────────────── */
 .top {
   position: sticky; top: 0; z-index: 40;
+  background: var(--bg);
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: saturate(1.2) blur(12px);
   border-bottom: 1px solid var(--line-2);
@@ -84,6 +89,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
 /* chapter chips */
 .chips-wrap {
   position: sticky; top: 55px; z-index: 35;
+  background: var(--bg);
   background: color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: saturate(1.2) blur(12px);
   border-bottom: 1px solid var(--line-2);
@@ -118,6 +124,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 14px 90px; }
 .hero {
   position: relative; overflow: hidden;
   border: 1px solid var(--line); border-radius: 22px;
+  background: var(--card);
   background:
     radial-gradient(120% 90% at 100% 0%, var(--acc-soft), transparent 60%),
     var(--card);
@@ -205,10 +212,11 @@ li > ul, li > ol { margin: 4px 0; }
 .tip b:first-child, .tip .h { color: var(--acc-ink); }
 .warn {
   border-left: 3px solid #c2553f;
+  background: rgba(194, 85, 63, .09);
   background: color-mix(in srgb, #c2553f 9%, transparent);
   border-radius: 0 12px 12px 0; padding: 11px 14px; margin: 14px 0; font-size: 14px;
 }
-html[data-theme="dark"] .itis, html[data-theme="dark"] .warn { background: color-mix(in srgb, #c2553f 18%, transparent); }
+html[data-theme="dark"] .warn { background: color-mix(in srgb, #c2553f 18%, transparent); }
 
 /* key-value list */
 .kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 14px; margin: 8px 0; }
@@ -231,6 +239,7 @@ th {
 tr:last-child td { border-bottom: 0; }
 td.nowrap, th.nowrap { white-space: nowrap; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tbody tr:nth-child(even) td { background: rgba(0, 0, 0, .015); }
 tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--card-2) 55%, transparent); }
 
 /* badges */
@@ -239,8 +248,10 @@ tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--card-2) 55%, 
   border-radius: 6px; background: var(--bg-soft); border: 1px solid var(--line);
   color: var(--ink-2); white-space: nowrap; vertical-align: 1px;
 }
-.badge.on { background: color-mix(in srgb, #2f8f5b 16%, transparent); border-color: color-mix(in srgb, #2f8f5b 34%, transparent); color: #2f7a4e; }
-.badge.off { background: color-mix(in srgb, #b8862f 14%, transparent); border-color: color-mix(in srgb, #b8862f 30%, transparent); color: #96701f; }
+.badge.on { background: rgba(47, 143, 91, .16); border-color: rgba(47, 143, 91, .34); color: #2f7a4e; }
+.badge.on { background: color-mix(in srgb, #2f8f5b 16%, transparent); border-color: color-mix(in srgb, #2f8f5b 34%, transparent); }
+.badge.off { background: rgba(184, 134, 47, .14); border-color: rgba(184, 134, 47, .3); color: #96701f; }
+.badge.off { background: color-mix(in srgb, #b8862f 14%, transparent); border-color: color-mix(in srgb, #b8862f 30%, transparent); }
 html[data-theme="dark"] .badge.on { color: #7fd3a2; }
 html[data-theme="dark"] .badge.off { color: #e0b566; }
 
@@ -320,6 +331,7 @@ html[data-theme="dark"] .badge.off { color: #e0b566; }
 /* search */
 .search {
   position: fixed; inset: 0; z-index: 60; display: none;
+  background: rgba(0, 0, 0, .42);
   background: color-mix(in srgb, #000 42%, transparent);
   padding: 68px 12px 12px; backdrop-filter: blur(2px);
 }
