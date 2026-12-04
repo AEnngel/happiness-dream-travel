@@ -229,7 +229,8 @@ html[data-theme="dark"] .warn { background: color-mix(in srgb, #c2553f 18%, tran
   border-radius: 12px; background: var(--card);
   -webkit-overflow-scrolling: touch;
 }
-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 460px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 0; }
+table.wide { min-width: 460px; }
 table.compact { min-width: 0; }
 th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
 th {
