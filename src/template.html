@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171a" media="(prefers-color-scheme: dark)">
+<title>여행 노트</title>
+<meta name="description" content="중국·상하이, 카자흐스탄 알마티와 아스타나, 2027 유럽 현대미술 투어, 남유럽 4개국 50일, 2027 박람회까지 — 챕터로 정리한 여행 노트.">
+<meta property="og:title" content="여행 노트 · Travel Notes">
+<meta property="og:description" content="여섯 챕터로 정리한 여행 계획과 현지 메모.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#" data-home>✈️ 여행 노트 <small>TRAVEL NOTES</small></a>
+    <div class="top-acts">
+      <button class="icon-btn" id="searchBtn" type="button" aria-label="검색" title="검색 (Ctrl/⌘ + K)">⌕</button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="어둡게 보기">☾</button>
+    </div>
+  </div>
+</header>
+
+<div class="chips-wrap">
+  <nav class="chips" role="tablist" aria-label="챕터">
+{{CHIPS}}
+  </nav>
+</div>
+
+<main>
+{{CHAPTERS}}
+</main>
+
+<footer>
+  <p>공개용 여행 노트 · 개인정보(이름·연락처·주소·예약번호)와 개인 사진은 담지 않았습니다.</p>
+  <p>가격·운영시간·행사 일정은 조사 시점(2026년 11~12월) 기준이며, 결제·예약 전에 공식 사이트에서 한 번 더 확인하세요.</p>
+  <p>마지막 업데이트 2026년 12월 4일.</p>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로">↑</button>
+
+<div class="search" id="search" role="dialog" aria-label="검색">
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="챕터·장소·표현 검색" autocomplete="off" aria-label="검색어">
+    <div class="search-res" id="searchRes"></div>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

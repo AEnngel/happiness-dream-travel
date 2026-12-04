@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""여행 노트 정적 사이트 빌드 — src/ 조각을 index.html로 합칩니다."""
+import pathlib
+import re
+import shutil
+
+ROOT = pathlib.Path(__file__).resolve().parent
+SRC = ROOT / "src"
+
+CHAPTERS = [
+    ("home", "🏠", "홈", "여행 노트", "#2f6b5f"),
+    ("ch1", "🇨🇳", "중국", "챕터 1 · 다음 중국 여행 가이드", "#c94f43"),
+    ("ch2", "🥟", "상하이", "챕터 2 · 상하이 3박 4일 기록과 중국어", "#c07a33"),
+    ("ch3", "🇰🇿", "카자흐스탄", "챕터 3 · 2027 카자흐스탄 알마티·아스타나", "#2f8fa4"),
+    ("ch4", "🎨", "현대미술", "챕터 4 · 2027 유럽 4대 현대미술 투어", "#7257c0"),
+    ("ch5", "🌊", "남유럽 50일", "챕터 5 · 남유럽 4개국 50일", "#2a76ad"),
+    ("ch6", "🎟️", "박람회·출국", "챕터 6 · 2027 박람회와 출국 준비", "#b4517b"),
+]
+
+
+def chips_html() -> str:
+    out = []
+    for i, (cid, emoji, short, _title, acc) in enumerate(CHAPTERS):
+        sel = "true" if cid == "home" else "false"
+        num = "홈" if cid == "home" else f"{i:02d}"
+        out.append(
+            f'    <button class="chip" type="button" role="tab" aria-selected="{sel}" '
+            f'data-target="{cid}"><span class="n">{num}</span>'
+            f'<span class="e">{emoji}</span>{short}</button>'
+        )
+    return "\n".join(out)
+
+
+def main() -> None:
+    tpl = (SRC / "template.html").read_text(encoding="utf-8")
+    body = []
+    for cid, emoji, _short, title, acc in CHAPTERS:
+        path = SRC / "chapters" / f"{cid}.html"
+        inner = path.read_text(encoding="utf-8").strip()
+        body.append(
+            f'<section class="chapter" id="{cid}" data-title="{title}" '
+            f'data-emoji="{emoji}" style="--acc:{acc}">\n{inner}\n</section>'
+        )
+    html = tpl.replace("{{CHIPS}}", chips_html()).replace("{{CHAPTERS}}", "\n\n".join(body))
+    html = re.sub(r"\n{3,}", "\n\n", html)
+    (ROOT / "index.html").write_text(html, encoding="utf-8")
+
+    assets = ROOT / "assets"
+    assets.mkdir(exist_ok=True)
+    for name in ("style.css", "app.js"):
+        shutil.copyfile(SRC / "assets" / name, assets / name)
+    print(f"built index.html ({len(html):,} bytes)")
+
+
+if __name__ == "__main__":
+    main()
