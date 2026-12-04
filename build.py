@@ -22,10 +22,10 @@ def chips_html() -> str:
     out = []
     for i, (cid, emoji, short, _title, acc) in enumerate(CHAPTERS):
         sel = "true" if cid == "home" else "false"
-        num = "홈" if cid == "home" else f"{i:02d}"
+        num = "" if cid == "home" else f'<span class="n">{i:02d}</span>'
         out.append(
             f'    <button class="chip" type="button" role="tab" aria-selected="{sel}" '
-            f'data-target="{cid}"><span class="n">{num}</span>'
+            f'data-target="{cid}">{num}'
             f'<span class="e">{emoji}</span>{short}</button>'
         )
     return "\n".join(out)
