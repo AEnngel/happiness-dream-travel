@@ -1,0 +1,315 @@
+/* ── 🍽️ 국내 맛집 지도 ─────────────────────────────────────────────
+   챕터 9의 10곳을 실제 좌표로 찍고, 구(지역구)별 필터·색으로 나눕니다.
+   핀을 누르면 지도 아래 카드 시트에 요약과 카카오맵 길찾기가 열립니다.
+   좌표: 2026-12-06 카카오맵 / 구글 지도 기준. 타일: OpenStreetMap.
+   ─────────────────────────────────────────────────────────────────── */
+(function () {
+  "use strict";
+
+  var GU_COLOR = {
+    "종로구": "#d1543f",
+    "중구": "#2f6fae",
+    "용산구": "#7b5bb8",
+    "영등포구": "#2f8f5b",
+    "부산진구": "#c08a1e"
+  };
+
+  var PLACES = [
+    { no: 1, card: "p1", name: "포시즌스 호텔 서울 유유안", gu: "종로구", region: "서울",
+      lat: 37.570657, lng: 126.975521, cat: "광둥식 중식 · 미쉐린 1스타",
+      hours: "점심 11:30—14:30 · 저녁 17:30—21:30", price: "런치 딤섬 138,000원",
+      book: "네이버 예약 · 02-6388-5500", place: "http://place.map.kakao.com/27464311" },
+    { no: 2, card: "p2", name: "후니도니", gu: "종로구", region: "서울",
+      lat: 37.570933, lng: 126.980123, cat: "돈가스 · 종로 지하상가",
+      hours: "평일 11:00—20:30 · 토·일 휴무", price: "바삭돈까스 10,500원",
+      book: "예약 없음 · 웨이팅", place: "http://place.map.kakao.com/27271374" },
+    { no: 3, card: "p3", name: "고트델리 서촌", gu: "종로구", region: "서울",
+      lat: 37.579949, lng: 126.968249, cat: "샌드위치·피자 · 서촌",
+      hours: "매일 11:30—21:00", price: "잠봉뵈르 10,000원",
+      book: "예약 없음", place: "http://place.map.kakao.com/64206770" },
+    { no: 4, card: "p4", name: "울프강 스테이크하우스 광화문점", gu: "중구", region: "서울",
+      lat: 37.568274, lng: 126.975854, cat: "스테이크·립 · 광화문",
+      hours: "매일 11:00—22:00", price: "런치 코스 125,000원",
+      book: "네이버 예약 · 0507-1429-9088", place: "http://place.map.kakao.com/1760459874" },
+    { no: 5, card: "p5", name: "웨스틴 조선 서울 스시조", gu: "중구", region: "서울",
+      lat: 37.564491, lng: 126.980034, cat: "스시 오마카세 · 소공동",
+      hours: "오마카세 런치 12:00 · 디너 18:00", price: "디너 오마카세 350,000원",
+      book: "매월 1일 09:00 전화 · 02-317-0373", place: "http://place.map.kakao.com/21306205" },
+    { no: 6, card: "p6", name: "유가", gu: "중구", region: "서울",
+      lat: 37.556670, lng: 126.981473, cat: "중식 · 회현",
+      hours: "평일 11:00—21:00 · 일 휴무", price: "짜장면 7,000원",
+      book: "예약 없음", place: "http://place.map.kakao.com/19736781" },
+    { no: 7, card: "p7", name: "주깨로 Zucchero", gu: "중구", region: "서울",
+      lat: 37.557299, lng: 127.010838, cat: "생면 파스타 · 신당",
+      hours: "점심 목·금·토 · 저녁 화~토", price: "메인 2만~3만 원대",
+      book: "네이버 예약 · 점심·저녁 각 8명", place: "https://maps.google.com/?cid=17394520664807001836" },
+    { no: 8, card: "p8", name: "토마라멘 용산본점", gu: "용산구", region: "서울",
+      lat: 37.540322, lng: 126.967710, cat: "토마토 라멘 · 원효로",
+      hours: "평일 11:00—20:30 · 주말 11:30—21:00", price: "토마토라멘 11,000원",
+      book: "캐치테이블 대기", place: "http://place.map.kakao.com/2036082708" },
+    { no: 9, card: "p9", name: "아루히 나나", gu: "영등포구", region: "서울",
+      lat: 37.521015, lng: 126.923992, cat: "이자카야 코스 · 여의도",
+      hours: "디너 17:00—23:30 · 일 휴무", price: "2인 코스 59,000원",
+      book: "캐치테이블 · 예약금 디너 25,000원", place: "http://place.map.kakao.com/1017508781" },
+    { no: 10, card: "p10", name: "치킨버거클럽", gu: "부산진구", region: "부산",
+      lat: 35.152379, lng: 129.066237, cat: "수제 치킨버거 · 부산 전포",
+      hours: "매일 11:40—21:00 (브레이크 16—17)", price: "클래식버거 8,500원",
+      book: "예약 없음", place: "http://place.map.kakao.com/1793488247" }
+  ];
+
+  var el = document.getElementById("travelMap");
+  if (!el) return;
+
+  var wrap = el.closest(".mapwrap");
+  var holder = el.parentElement;
+  var chips = wrap ? [].slice.call(wrap.querySelectorAll(".mf")) : [];
+  var fallback = document.getElementById("mapFallback");
+  var sheet = document.getElementById("mapSheet");
+  var map = null, markers = [], regions = [], current = "seoul", note = null, openNo = 0;
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function dirUrl(p) {
+    return "https://map.kakao.com/link/to/" + encodeURIComponent(p.name) + "," + p.lat + "," + p.lng;
+  }
+  function sheetHtml(p) {
+    return '<div class="sheet-in" style="--pc:' + GU_COLOR[p.gu] + '">' +
+      '<button type="button" class="sheet-x" aria-label="닫기" title="닫기">✕</button>' +
+      '<b class="sheet-t"><span class="sheet-n">' + p.no + "</span>" + esc(p.name) + "</b>" +
+      '<span class="sheet-s">' + esc(p.gu) + " · " + esc(p.cat) + "</span>" +
+      '<span class="sheet-m"><b>영업</b>' + esc(p.hours) + "</span>" +
+      '<span class="sheet-m"><b>값</b>' + esc(p.price) + "</span>" +
+      '<span class="sheet-m"><b>예약</b>' + esc(p.book) + "</span>" +
+      '<div class="sheet-links">' +
+        '<a class="pop-a" href="' + dirUrl(p) + '" target="_blank" rel="noopener">🚗 카카오맵 길찾기</a>' +
+        '<a class="pop-a ghost" href="' + p.place + '" target="_blank" rel="noopener">가게 정보</a>' +
+        '<button type="button" class="pop-a ghost" data-card="' + p.card + '">카드로</button>' +
+      "</div></div>";
+  }
+
+  function pinIcon(p) {
+    return L.divIcon({
+      className: "pin",
+      html: '<span style="--pc:' + GU_COLOR[p.gu] + '"><i>' + p.no + "</i></span>",
+      iconSize: [30, 30],
+      iconAnchor: [15, 15]
+    });
+  }
+
+  function selected(key) {
+    if (key === "all") return PLACES;
+    if (key === "seoul") return PLACES.filter(function (p) { return p.region === "서울"; });
+    return PLACES.filter(function (p) { return p.gu === key; });
+  }
+
+  function closeSheet() {
+    openNo = 0;
+    if (sheet) { sheet.hidden = true; sheet.innerHTML = ""; }
+    markers.forEach(function (m) { if (m.el) m.el.classList.remove("is-on"); });
+  }
+
+  function openSheet(p) {
+    if (!sheet) return;
+    openNo = p.no;
+    sheet.innerHTML = sheetHtml(p);
+    sheet.hidden = false;
+    markers.forEach(function (m) {
+      if (m.el) m.el.classList.toggle("is-on", m.p.no === p.no);
+    });
+    var x = sheet.querySelector(".sheet-x");
+    if (x) x.addEventListener("click", closeSheet);
+    var cardBtn = sheet.querySelector("[data-card]");
+    if (cardBtn) cardBtn.addEventListener("click", function () {
+      var t = document.getElementById(cardBtn.getAttribute("data-card"));
+      closeSheet();
+      if (t) {
+        var y = t.getBoundingClientRect().top + window.pageYOffset - 104;
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
+    });
+    map.panInside([p.lat, p.lng], { paddingTopLeft: [24, 52], paddingBottomRight: [24, 232] });
+  }
+
+  function tilesDown() {
+    if (note || !holder) return;
+    note = document.createElement("div");
+    note.className = "map-note";
+    note.textContent = "지도 배경을 불러오지 못했어요 — 핀 위치는 실제 좌표 그대로입니다.";
+    holder.appendChild(note);
+  }
+
+  /* 넓게 볼 때(전체)는 개별 핀 대신 서울·부산 묶음 배지를 보여 준다 */
+  function regionMode() {
+    if (!map) return;
+    var far = map.getZoom() <= 10;
+    el.classList.toggle("is-region", far);
+    if (far) closeSheet();
+    markers.forEach(function (m) {
+      if (far) {
+        if (map.hasLayer(m.m)) map.removeLayer(m.m);
+        m.el = null;
+      } else if (!map.hasLayer(m.m)) {
+        m.m.addTo(map);
+        m.el = m.m.getElement();
+      }
+    });
+    regions.forEach(function (r) {
+      if (far && !map.hasLayer(r.m)) r.m.addTo(map);
+      if (!far && map.hasLayer(r.m)) map.removeLayer(r.m);
+    });
+  }
+
+  function pinScale() {
+    if (!map) return;
+    el.classList.toggle("is-far", map.getZoom() <= 13);
+    regionMode();
+    if (map.getZoom() > 10) spread();
+  }
+
+  /* 가까이 붙은 핀은 작은 부채꼴로 흩어 놓는다 (위치는 그대로, 보이는 자리만 살짝) */
+  function spread() {
+    if (!map) return;
+    var z = map.getZoom();
+    var pts = PLACES.map(function (p) { return map.project([p.lat, p.lng], z); });
+    var used = {}, groups = [];
+    pts.forEach(function (a, i) {
+      if (used[i]) return;
+      var g = [i];
+      used[i] = 1;
+      pts.forEach(function (b, j) {
+        if (j === i || used[j]) return;
+        if (a.distanceTo(b) < 22) { used[j] = 1; g.push(j); }
+      });
+      groups.push(g);
+    });
+    markers.forEach(function (m) {
+      if (!m.el) m.el = m.m.getElement();
+      var sp = m.el && m.el.querySelector("span");
+      if (sp) { sp.style.marginLeft = ""; sp.style.marginTop = ""; }
+    });
+    groups.forEach(function (g) {
+      if (g.length < 2) return;
+      var r = Math.min(17, 7 + g.length * 2.6);
+      g.forEach(function (idx, k) {
+        var a = -Math.PI / 2 + (2 * Math.PI * k) / g.length;
+        var sp = markers[idx].el && markers[idx].el.querySelector("span");
+        if (sp) {
+          sp.style.marginLeft = Math.round(Math.cos(a) * r) + "px";
+          sp.style.marginTop = Math.round(Math.sin(a) * r) + "px";
+        }
+      });
+    });
+  }
+
+  function setFilter(key, noMove) {
+    if (!map) return;
+    current = key;
+    chips.forEach(function (c) {
+      var on = c.getAttribute("data-fit") === key;
+      c.classList.toggle("is-on", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) {
+        // 가로 칩 줄만 부드럽게 옮긴다 (scrollIntoView 는 창을 세로로도 움직여서 쓰지 않음)
+        try {
+          var box = c.parentElement, wr = box.getBoundingClientRect(), cr = c.getBoundingClientRect();
+          box.scrollLeft = box.scrollLeft + (cr.left - wr.left) - (wr.width - cr.width) / 2;
+        } catch (e) {}
+      }
+    });
+    var sel = selected(key);
+    var ids = sel.map(function (p) { return p.no; });
+    markers.forEach(function (m) {
+      if (m.el) m.el.classList.toggle("is-dim", ids.indexOf(m.p.no) === -1);
+    });
+    closeSheet();
+    if (noMove || !sel.length) return;
+    if (sel.length === 1) {
+      map.setView([sel[0].lat, sel[0].lng], 16, { animate: true });
+    } else {
+      var b = L.latLngBounds(sel.map(function (p) { return [p.lat, p.lng]; }));
+      map.fitBounds(b, { padding: [26, 26], maxZoom: 15, animate: true });
+    }
+    setTimeout(pinScale, 260);
+  }
+
+  function init() {
+    if (map) { map.invalidateSize(); return; }
+    if (!window.L) {
+      if (fallback) fallback.textContent = "지도를 불러오지 못했습니다 (Leaflet 파일을 읽지 못함).";
+      return;
+    }
+    map = L.map(el, {
+      zoomControl: true,
+      scrollWheelZoom: false,
+      tap: true,
+      attributionControl: true,
+      minZoom: 6,
+      maxZoom: 18
+    });
+    map.attributionControl.setPrefix("");
+    map.setView([37.5665, 126.978], 11, { animate: false });
+
+    var tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자'
+    });
+    tiles.on("tileerror", tilesDown);
+    tiles.addTo(map);
+
+    markers = PLACES.map(function (p) {
+      var m = L.marker([p.lat, p.lng], {
+        icon: pinIcon(p), riseOnHover: true, keyboard: true, title: p.no + " " + p.name, alt: p.name
+      });
+      m.on("click", function () { openSheet(p); });
+      m.on("keypress", function (e) { if (e.originalEvent.key === "Enter") openSheet(p); });
+      m.addTo(map);
+      return { p: p, el: m.getElement(), m: m };
+    });
+
+    regions = [
+      { key: "seoul", label: "서울 9곳", lat: 37.5665, lng: 126.9780, color: "#8a8175" },
+      { key: "부산진구", label: "부산 1곳", lat: 35.1524, lng: 129.0662, color: "#c08a1e" }
+    ].map(function (r) {
+      var icon = L.divIcon({
+        className: "rpin",
+        html: '<span style="--pc:' + r.color + '"><i>' + r.label + "</i></span>",
+        iconSize: [72, 28],
+        iconAnchor: [36, 14]
+      });
+      var m = L.marker([r.lat, r.lng], { icon: icon, keyboard: true, title: r.label });
+      m.on("click", function () { setFilter(r.key); });
+      return { r: r, m: m };
+    });
+
+    if (fallback) fallback.hidden = true;
+    chips.forEach(function (c) {
+      c.addEventListener("click", function () { setFilter(c.getAttribute("data-fit")); });
+    });
+    var startChip = null;
+    chips.forEach(function (c) { if (c.classList.contains("is-on")) startChip = c; });
+    setFilter(startChip ? startChip.getAttribute("data-fit") : "seoul", true);
+    pinScale();
+    map.on("zoomend", pinScale);
+    setTimeout(function () { map.invalidateSize(); pinScale(); }, 80);
+  }
+
+  document.addEventListener("travel:chapter", function (e) {
+    var id = e.detail && e.detail.id;
+    if (id !== "ch9") return;
+    if (!map) {
+      init();
+      setTimeout(function () { if (map) { map.invalidateSize(); setFilter(current); } }, 60);
+    } else {
+      map.invalidateSize();
+      setFilter(current, true);
+    }
+  });
+
+  window.addEventListener("resize", function () { if (map) map.invalidateSize(); });
+
+  // 처음부터 챕터 9로 열렸다면 바로 준비
+  var now = document.getElementById("ch9");
+  if (now && now.classList.contains("is-on")) init();
+})();

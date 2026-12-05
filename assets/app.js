@@ -54,7 +54,7 @@
     });
     var active = document.getElementById(id);
     var title = active ? active.getAttribute("data-title") : null;
-    document.title = (id === "home" || !title) ? "꿈의 여행" : title + " · 꿈의 여행";
+    document.title = (id === "home" || !title) ? "꿈’s 여행기" : title + " · 꿈’s 여행기";
     if (push !== false) {
       var h = id === "home" ? "" : "#" + id;
       if (location.hash !== h) history.replaceState(null, "", h || location.pathname + location.search);
@@ -62,10 +62,19 @@
     try { localStorage.setItem(STORE_LAST, id); } catch (e) {}
     window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
     closeSearch();
+    document.dispatchEvent(new CustomEvent("travel:chapter", {
+      detail: { id: id, title: title || "", emoji: active ? active.getAttribute("data-emoji") || "" : "" }
+    }));
   }
 
   chips.forEach(function (ch) {
     ch.addEventListener("click", function () { show(ch.getAttribute("data-target")); });
+  });
+
+  var brand = document.querySelector(".brand[data-home]");
+  if (brand) brand.addEventListener("click", function (ev) {
+    ev.preventDefault();
+    show("home");
   });
 
   function fromHash() {
@@ -114,6 +123,17 @@
   /* ── checklists ────────────────────────────────────── */
   var state = {};
   try { state = JSON.parse(localStorage.getItem(STORE_CHECK) || "{}") || {}; } catch (e) { state = {}; }
+
+  /* 국내 맛집 체크리스트가 챕터 7 → 챕터 9로 옮겨 갈 때 체크 상태를 따라 옮긴다. */
+  (function migrateFood() {
+    var map = ["q", "r", "s", "t", "u"];
+    var moved = false;
+    map.forEach(function (k, i) {
+      if (state["ch7:" + k]) { state["ch9:" + "abcde".charAt(i)] = true; moved = true; }
+      delete state["ch7:" + k];
+    });
+    if (moved) save();
+  })();
 
   function save() {
     try { localStorage.setItem(STORE_CHECK, JSON.stringify(state)); } catch (e) {}

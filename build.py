@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""여행 노트 정적 사이트 빌드 — src/ 조각을 index.html로 합칩니다."""
+"""꿈’s 여행기 정적 사이트 빌드 — src/ 조각을 index.html로 합칩니다."""
 import pathlib
 import re
 import shutil
@@ -8,7 +8,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 SRC = ROOT / "src"
 
 CHAPTERS = [
-    ("home", "🏠", "홈", "꿈의 여행", "#2f6b5f"),
+    ("home", "🏠", "홈", "꿈’s 여행기", "#2f6b5f"),
     ("ch1", "🇨🇳", "중국", "챕터 1 · 다음 중국 여행 가이드", "#c94f43"),
     ("ch2", "🥟", "상하이", "챕터 2 · 상하이 3박 4일 기록과 중국어", "#c07a33"),
     ("ch3", "🇰🇿", "카자흐스탄", "챕터 3 · 2027 카자흐스탄 알마티·아스타나", "#2f8fa4"),
@@ -17,6 +17,7 @@ CHAPTERS = [
     ("ch6", "🎟️", "박람회·출국", "챕터 6 · 2027 박람회와 출국 준비", "#b4517b"),
     ("ch7", "✨", "위시", "챕터 7 · 가고 싶은 곳 · 위시리스트", "#b8862f"),
     ("ch8", "🇵🇹🇪🇸", "포르투갈·스페인", "챕터 8 · 포르투갈·스페인 10일", "#a8492e"),
+    ("ch9", "🍽️", "국내 맛집", "챕터 9 · 국내 맛집 10곳 — 서울·부산", "#c2703a"),
 ]
 
 
@@ -49,8 +50,11 @@ def main() -> None:
 
     assets = ROOT / "assets"
     assets.mkdir(exist_ok=True)
-    for name in ("style.css", "app.js"):
-        shutil.copyfile(SRC / "assets" / name, assets / name)
+    for p in (SRC / "assets").rglob("*"):
+        if p.is_file():
+            dst = assets / p.relative_to(SRC / "assets")
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(p, dst)
     print(f"built index.html ({len(html):,} bytes)")
 
 

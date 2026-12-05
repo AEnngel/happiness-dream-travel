@@ -1,0 +1,229 @@
+<div class="hero">
+  <span class="big">🍽️</span>
+  <div class="eyebrow">Chapter 09</div>
+  <h1>국내 맛집 10곳</h1>
+  <p>네이버 지도에 하나씩 담아 둔 서울 9곳(종로구 3 · 중구 4 · 용산구 1 · 영등포구 1)과 부산 1곳(부산진구). 구별 지도에서 위치를 보고, 카드를 눌러 영업시간·가격·예약처를 확인하세요.</p>
+  <div class="meta">
+    <span>10곳</span>
+    <span>서울 9 · 부산 1</span>
+    <span>날짜 미정</span>
+    <span>기록 2026.12.06</span>
+  </div>
+</div>
+
+<details class="toc"><summary>이 챕터 목차</summary><ol></ol></details>
+
+<section class="sec" id="c9-1">
+  <h2><span class="num">01</span>한눈에</h2>
+  <p class="lead">예약이 필요한 곳에는 <span class="badge on">예약</span>을 달았습니다. 다섯 곳입니다 — 유유안 · 스시조 · 울프강 · 주깨로 · 아루히 나나.</p>
+  <div class="table-wrap">
+    <table class="compact">
+      <thead><tr><th>구</th><th class="num">곳</th><th>이름</th></tr></thead>
+      <tbody>
+        <tr><td class="nowrap"><span class="gdot" style="--pc:#d1543f"></span>종로구</td><td class="num">3</td><td>유유안 · 후니도니 · 고트델리 서촌<br><span class="small">호텔 중식 · 돈가스 · 샌드위치</span></td></tr>
+        <tr><td class="nowrap"><span class="gdot" style="--pc:#2f6fae"></span>중구</td><td class="num">4</td><td>울프강 · 스시조 · 유가 · 주깨로<br><span class="small">스테이크 · 스시 · 중식 · 파스타</span></td></tr>
+        <tr><td class="nowrap"><span class="gdot" style="--pc:#7b5bb8"></span>용산구</td><td class="num">1</td><td>토마라멘 용산본점<br><span class="small">토마토 라멘</span></td></tr>
+        <tr><td class="nowrap"><span class="gdot" style="--pc:#2f8f5b"></span>영등포구</td><td class="num">1</td><td>아루히 나나 (여의도)<br><span class="small">이자카야 코스</span></td></tr>
+        <tr><td class="nowrap"><span class="gdot" style="--pc:#c08a1e"></span>부산진구</td><td class="num">1</td><td>치킨버거클럽 (전포)<br><span class="small">수제 치킨버거</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip">
+    <b>묶어서 다닌다면.</b> 울프강에서 유유안까지 걸어 7분(500m), 회현 유가에서 소공동 스시조까지 18분(1.1km)이라 광화문·소공동은 하루에 들어옵니다. 토마라멘(원효로)과 아루히 나나(여의도)는 차로 11분(5.4km)이지만 지하철로는 돌아가야 하니 다른 날로 나누는 편이 낫습니다.
+  </div>
+</section>
+
+<section class="sec" id="c9-2">
+  <h2><span class="num">02</span>구별 지도 <span class="badge on">핀을 눌러 보세요</span></h2>
+  <p class="lead">핀의 번호는 아래 카드 번호와 같습니다. 구 필터를 누르면 그 구의 핀으로 확대되고, 핀을 누르면 지도 아래에 요약과 카카오맵 길찾기가 열립니다. 지도는 처음에 <b>서울 9곳</b>을 보여 주고, 부산은 <b>부산진구</b>를 누르면 그쪽으로 넘어갑니다.</p>
+  <div class="mapwrap">
+    <div class="map-filters" role="group" aria-label="지역구 필터">
+      <button class="mf" type="button" data-fit="all"><span class="gdot" style="--pc:#8a8175"></span>전체<b>10</b></button>
+      <button class="mf is-on" type="button" data-fit="seoul"><span class="gdot" style="--pc:#333"></span>서울<b>9</b></button>
+      <button class="mf" type="button" data-fit="종로구"><span class="gdot" style="--pc:#d1543f"></span>종로구<b>3</b></button>
+      <button class="mf" type="button" data-fit="중구"><span class="gdot" style="--pc:#2f6fae"></span>중구<b>4</b></button>
+      <button class="mf" type="button" data-fit="용산구"><span class="gdot" style="--pc:#7b5bb8"></span>용산구<b>1</b></button>
+      <button class="mf" type="button" data-fit="영등포구"><span class="gdot" style="--pc:#2f8f5b"></span>영등포구<b>1</b></button>
+      <button class="mf" type="button" data-fit="부산진구"><span class="gdot" style="--pc:#c08a1e"></span>부산진구<b>1</b></button>
+    </div>
+    <div class="map-holder">
+      <div id="travelMap" class="tmap" role="application" aria-label="국내 맛집 10곳 지도"></div>
+      <div class="map-fallback" id="mapFallback">지도를 불러오는 중…</div>
+      <div class="map-sheet" id="mapSheet" hidden></div>
+    </div>
+    <div class="map-legend">
+      <span><i style="--pc:#d1543f"></i>종로구 3</span>
+      <span><i style="--pc:#2f6fae"></i>중구 4</span>
+      <span><i style="--pc:#7b5bb8"></i>용산구 1</span>
+      <span><i style="--pc:#2f8f5b"></i>영등포구 1</span>
+      <span><i style="--pc:#c08a1e"></i>부산진구 1</span>
+    </div>
+    <p class="small">지도 © OpenStreetMap 기여자 · Leaflet. 인터넷이 없으면 배경 없이 핀 위치만 보입니다. 핀이 겹쳐 보이면 지도를 확대하거나 구 필터를 누르세요. 위치는 2026년 12월 6일 카카오맵·구글 지도 좌표 기준입니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="c9-3">
+  <h2><span class="num">03</span>서울 · 종로구 <span class="muted small" style="font-weight:600">— 광화문 · 종각 · 서촌</span></h2>
+  <div class="card" id="p1">
+    <h4><span class="pno" style="--pc:#d1543f">1</span>포시즌스 호텔 서울 유유안 <span class="badge on">예약</span></h4>
+    <p class="small">광둥식 중식당 · 미쉐린 가이드 서울 2026 1스타</p>
+    <dl class="kv">
+      <dt>주소</dt><dd>서울 종로구 새문안로 97 · 포시즌스 호텔 서울 11층</dd>
+      <dt>영업</dt><dd>점심 11:30 — 14:30 · 저녁 17:30 — 21:30 (주말·공휴일 17:00부터, 라스트오더 21:00)</dd>
+      <dt>예약</dt><dd>네이버 예약 · 02-6388-5500</dd>
+      <dt>값</dt><dd>평일 런치 딤섬 코스 138,000원 · 주말 브런치 168,000원 · 북경오리 1마리 188,000원</dd>
+      <dt>지도</dt><dd><a href="http://place.map.kakao.com/27464311" target="_blank" rel="noopener">카카오맵에서 보기</a></dd>
+    </dl>
+    <p class="small">딤섬과 북경오리가 시그니처. 주말 점심은 딤섬 브런치로만 돌아갑니다.</p>
+  </div>
+  <div class="card" id="p2">
+    <h4><span class="pno" style="--pc:#d1543f">2</span>후니도니</h4>
+    <p class="small">돈가스 · 종로 지하상가 안</p>
+    <dl class="kv">
+      <dt>주소</dt><dd>서울 종로구 종로 19 르메이에르 종로타운 지하 1층 B113-5</dd>
+      <dt>가는 길</dt><dd>종각역 1번 출구 235m</dd>
+      <dt>영업</dt><dd>평일 11:00 — 20:30 (브레이크 14:30 — 16:00, 라스트오더 점심 14:00 · 저녁 19:30)</dd>
+      <dt>휴무</dt><dd>토·일</dd>
+      <dt>값</dt><dd>바삭돈까스 10,500원 · 치즈돈까스 15,000원 · 냉모밀·비빔모밀 9,500원 · 모밀+미니돈까스 12,000원</dd>
+      <dt>지도</dt><dd><a href="http://place.map.kakao.com/27271374" target="_blank" rel="noopener">카카오맵에서 보기</a></dd>
+    </dl>
+    <p class="small">치즈돈까스는 한 피스(5,000원)만 따로 더할 수 있습니다.</p>
+  </div>
+  <div class="card" id="p3">
+    <h4><span class="pno" style="--pc:#d1543f">3</span>고트델리 서촌</h4>
+    <p class="small">샌드위치·피자 · 브런치</p>
+    <dl class="kv">
+      <dt>주소</dt><dd>서울 종로구 필운대로5가길 13 1층 (누하동)</dd>
+      <dt>가는 길</dt><dd>경복궁역 2번 출구 도보 10분</dd>
+      <dt>영업</dt><dd>매일 11:30 — 21:00 (라스트오더 20:00)</dd>
+      <dt>값</dt><dd>잠봉뵈르 10,000원 · 잠봉프로마쥬·잠봉머쉬룸 10,500원 · 루벤·올드스쿨파스트라미 13,000원 · 피자 18,500~19,500원</dd>
+      <dt>지도</dt><dd><a href="http://place.map.kakao.com/64206770" target="_blank" rel="noopener">카카오맵에서 보기</a></dd>
+    </dl>
+    <p class="small">잠봉과 파스트라미를 직접 만들어 씁니다. 서촌 산책과 붙이기 좋은 자리.</p>
+  </div>
+</section>
+
+<section class="sec" id="c9-4">
+  <h2><span class="num">04</span>서울 · 중구 <span class="muted small" style="font-weight:600">— 광화문 · 소공동 · 회현 · 신당</span></h2>
+  <div class="card" id="p4">
+    <h4><span class="pno" style="--pc:#2f6fae">4</span>울프강 스테이크하우스 광화문점 <span class="badge on">예약</span></h4>
+    <p class="small">스테이크·립 · USDA 프라임 드라이에이징</p>
+    <dl class="kv">
+      <dt>주소</dt><dd>서울 중구 세종대로21길 40 씨스퀘어빌딩 2층</dd>
+      <dt>가는 길</dt><dd>광화문역 6번 출구 234m</dd>
+      <dt>영업</dt><dd>매일 11:00 — 22:00 (라스트오더 21:00)</dd>
+      <dt>예약</dt><dd>네이버 예약 · 0507-1429-9088</dd>
+      <dt>값</dt><dd>런치 코스 125,000원 · W 시그니처 코스 248,000원 · 포터하우스(1,000g) 370,000원 · 립아이 100g 35,000원</dd>
+      <dt>지도</dt><dd><a href="http://place.map.kakao.com/1760459874" target="_blank" rel="noopener">카카오맵에서 보기</a></dd>
+    </dl>
+    <p class="small">12월 23일까지 ‘광화문 코스’가 210,000원(정가 247,000원)입니다. 기념일이면 예약 요청란에 적어 두면 디저트에 레터링을 해 줍니다.</p>
+  </div>
+  <div class="card" id="p5">
+    <h4><span class="pno" style="--pc:#2f6fae">5</span>웨스틴 조선 서울 스시조 <span class="badge on">예약</span></h4>
+    <p class="small">일식당 · 스시 오마카세</p>
+    <dl class="kv">
+      <dt>주소</dt><dd>서울 중구 소공로 106 웨스틴 조선 서울 20층</dd>
+      <dt>영업</dt><dd>오마카세 런치 12:00 · 디너 18:00 / 홀 12:00 — 22:00 (브레이크 15:00 — 17:30)</dd>
+      <dt>예약</dt><dd>오마카세는 전화(매월 1일 09:00 오픈, 02-317-0373) · 홀은 캐치테이블</dd>
+      <dt>값</dt><dd>디너 오마카세 1인 350,000원 · 홀 런치 170,000~225,000원 · 홀 디너 190,000~340,000원</dd>
+      <dt>지도</dt><dd><a href="http://place.map.kakao.com/21306205" target="_blank" rel="noopener">카카오맵에서 보기</a></dd>
+    </dl>
+    <p class="small">서울 3대 오마카세로 꼽히는 곳. 전복 게우소스와 마무리 모나카가 시그니처입니다. 예약금은 런치 5만 · 디너 10만 원이고 이용하면 전액 돌려받습니다.</p>
+  </div>
+  <div class="card" id="p6">
+    <h4><span class="pno" style="--pc:#2f6fae">6</span>유가</h4>
+    <p class="small">중식당 · 행정안전부 선정 착한가격업소</p>
+    <dl class="kv">
+      <dt>주소</dt><dd>서울 중구 퇴계로12길 68 (회현동1가 117-5)</dd>
+      <dt>가는 길</dt><dd>회현역 350m</dd>
+      <dt>영업</dt><dd>평일 11:00 — 21:00 · 토 11:00 — 20:00</dd>
+      <dt>휴무</dt><dd>일요일</dd>
+      <dt>값</dt><dd>짜장면 7,000원 · 짬뽕 10,000원 · 볶음짬뽕 11,000원 · 탕수육(소) 18,000원</dd>
+      <dt>지도</dt><dd><a href="http://place.map.kakao.com/19736781" target="_blank" rel="noopener">카카오맵에서 보기</a></dd>
+    </dl>
+    <p class="small">착한가격업소 지정 메뉴가 자장면 7,000원. 볶음짬뽕에 탕수육을 곁들이는 조합이 가장 많이 언급됩니다.</p>
+  </div>
+  <div class="card" id="p7">
+    <h4><span class="pno" style="--pc:#2f6fae">7</span>주깨로 <span class="muted small" style="font-weight:600">Zucchero</span> <span class="badge on">예약</span></h4>
+    <p class="small">이탈리아 음식 · 생면 파스타</p>
+    <dl class="kv">
+      <dt>주소</dt><dd>서울 중구 다산로15길 24 1층 (신당동, 금돼지식당 근처)</dd>
+      <dt>영업</dt><dd>점심 목·금·토 11:50 — 14:00 · 저녁 화~토 17:30 — 21:30 (라스트오더 20:00)</dd>
+      <dt>휴무</dt><dd>일·월</dd>
+      <dt>예약</dt><dd>네이버 예약 (점심·저녁 각 8명)</dd>
+      <dt>값</dt><dd>메인 2만~3만 원대 · 피치 카치오 에 페페, 탈리아텔레 알 라구</dd>
+      <dt>지도</dt><dd><a href="https://maps.google.com/?cid=17394520664807001836" target="_blank" rel="noopener">구글 지도에서 보기</a></dd>
+    </dl>
+    <p class="small">셰프가 혼자 운영하는 이탈리아 가정식 비스트로. 지리산 우리밀 생면을 그날 반죽해 냅니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="c9-5">
+  <h2><span class="num">05</span>서울 · 용산구 / 영등포구 <span class="muted small" style="font-weight:600">— 원효로 · 여의도</span></h2>
+  <div class="card" id="p8">
+    <h4><span class="pno" style="--pc:#7b5bb8">8</span>토마라멘 용산본점</h4>
+    <p class="small">일본식 라멘 · 토마토 라멘</p>
+    <dl class="kv">
+      <dt>주소</dt><dd>서울 용산구 원효로89길 13-14 1층</dd>
+      <dt>가는 길</dt><dd>남영역 도보 10분 · 용산역 도보 15분</dd>
+      <dt>영업</dt><dd>평일 11:00 — 20:30 · 주말 11:30 — 21:00 (브레이크 평일 14:30 — 17:00 / 주말 15:00 — 17:30)</dd>
+      <dt>예약</dt><dd>캐치테이블 현장·원격 대기</dd>
+      <dt>값</dt><dd>토마토라멘 11,000원 · 매운토마토라멘 12,000원 · 바질토마토라멘 13,500원 · 리조또밥 1,500원</dd>
+      <dt>지도</dt><dd><a href="http://place.map.kakao.com/2036082708" target="_blank" rel="noopener">카카오맵에서 보기</a></dd>
+    </dl>
+    <p class="small">네이버 지도에는 평일 11:30 오픈으로 적혀 있습니다. 주차는 안 되고, 리조또밥을 국물에 말아 마무리하는 게 기본.</p>
+  </div>
+  <div class="card" id="p9">
+    <h4><span class="pno" style="--pc:#2f8f5b">9</span>아루히 나나 <span class="badge on">예약</span></h4>
+    <p class="small">이자카야 · 스시·사시미 코스</p>
+    <dl class="kv">
+      <dt>주소</dt><dd>서울 영등포구 의사당대로 108 아일렉스 상가</dd>
+      <dt>가는 길</dt><dd>여의도역 도보 1분</dd>
+      <dt>영업</dt><dd>디너 17:00 — 23:30 · 평일 런치 있음 · 일요일 휴무</dd>
+      <dt>예약</dt><dd>캐치테이블 (예약금 런치 1인 5,000원 · 디너 1인 25,000원)</dd>
+      <dt>값</dt><dd>2인 코스 59,000원 / 79,000원 (1인 값이 아님, 주류 주문 필수 · 사케 7만 원대부터)</dd>
+      <dt>지도</dt><dd><a href="http://place.map.kakao.com/1017508781" target="_blank" rel="noopener">카카오맵에서 보기</a></dd>
+    </dl>
+    <p class="small">스시 오마카세가 아니라 술안주가 코스로 나오는 집. 평일 점심은 예약 없이 들어갈 수 있다는 후기가 많습니다. 2시간 이용, 노키즈존.</p>
+  </div>
+</section>
+
+<section class="sec" id="c9-6">
+  <h2><span class="num">06</span>부산 · 부산진구 <span class="muted small" style="font-weight:600">— 전포</span></h2>
+  <div class="card" id="p10">
+    <h4><span class="pno" style="--pc:#c08a1e">10</span>치킨버거클럽 <span class="badge off">부산</span></h4>
+    <p class="small">수제 치킨버거 · 내슈빌 핫치킨</p>
+    <dl class="kv">
+      <dt>주소</dt><dd>부산 부산진구 서전로58번길 121 1층 (전포동)</dd>
+      <dt>가는 길</dt><dd>전포역 4번 출구 도보 2분</dd>
+      <dt>영업</dt><dd>매일 11:40 — 21:00 (브레이크 16:00 — 17:00, 라스트오더 20:30)</dd>
+      <dt>값</dt><dd>클래식버거 8,500원 · 헐크 8,700원 · 더티화이트 8,900원 · B.L.T 8,900원 · 세트 +4,500~7,000원</dd>
+      <dt>지도</dt><dd><a href="http://place.map.kakao.com/1793488247" target="_blank" rel="noopener">카카오맵에서 보기</a></dd>
+    </dl>
+    <p class="small">미국 테네시 내슈빌 스타일. 맵기 단계를 고를 수 있고, 헐크는 맵지 않은 버전입니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="c9-7">
+  <h2><span class="num">07</span>예약 체크리스트</h2>
+  <p class="lead">예약이 필요한 다섯 곳부터. 체크 상태는 이 기기에 저장됩니다.</p>
+  <div class="card">
+    <h4>🇰🇷 국내 맛집 — 예약부터</h4>
+    <ul class="checklist">
+      <li><label><input type="checkbox" data-k="ch9:a"><span class="box"></span><span class="txt">유유안 런치 코스 예약<small>평일 딤섬 138,000원 · 주말 브런치 168,000원.</small></span></label></li>
+      <li><label><input type="checkbox" data-k="ch9:b"><span class="box"></span><span class="txt">스시조 오마카세 전화 예약<small>매월 1일 09:00 오픈 · 02-317-0373.</small></span></label></li>
+      <li><label><input type="checkbox" data-k="ch9:c"><span class="box"></span><span class="txt">울프강 광화문 네이버 예약<small>런치 코스 125,000원 · 12월 23일까지 코스 할인.</small></span></label></li>
+      <li><label><input type="checkbox" data-k="ch9:d"><span class="box"></span><span class="txt">주깨로 예약 (점심·저녁 각 8명)<small>일·월 휴무 · 메인 2만~3만 원대.</small></span></label></li>
+      <li><label><input type="checkbox" data-k="ch9:e"><span class="box"></span><span class="txt">아루히 나나 캐치테이블<small>2인 코스 59,000 / 79,000원 · 주류 주문 필수.</small></span></label></li>
+    </ul>
+  </div>
+  <div class="progress" data-prog="ch9"><span class="lab"></span><span class="bar"><i></i></span></div>
+</section>
+
+<section class="sec" id="c9-8">
+  <h2><span class="num">08</span>이 챕터 쓰는 법</h2>
+  <div class="card">
+    <p>먹어 본 곳은 카드에 <b>다녀옴 · 날짜 · 주문한 메뉴</b>를 한 줄 덧붙입니다. 지도 좌표는 카드의 카카오맵 링크에서 확인한 값이라, 주소가 바뀌면 <code>assets/map.js</code>의 좌표도 같이 고쳐 주세요. 새 맛집은 같은 방식으로 카드 한 장과 핀 하나를 더하면 됩니다.</p>
+    <p class="small">화면 위 <b>📝</b> 버튼을 누르면 지금 보던 챕터 이름이 붙은 메모를 적을 수 있습니다. 메모는 이 브라우저에만 저장되고, <b>📋 전체 복사</b>로 한 번에 붙여 넣을 수 있습니다.</p>
+  </div>
+</section>

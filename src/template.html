@@ -5,20 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14171a" media="(prefers-color-scheme: dark)">
-<title>꿈의 여행</title>
-<meta name="description" content="생생하게 꿈꾸면 이루어지는 여행 · 이미 다녀온 듯 준비하는 기록. 중국·상하이, 카자흐스탄 알마티와 아스타나, 2027 유럽 현대미술 투어, 남유럽 4개국 50일, 2027 박람회, 가고 싶은 곳 위시리스트(핀란드 디너 데이트·일본 FERNANDA 애플), 그리고 포르투갈·스페인 9박 10일까지 챕터로 정리했습니다.">
-<meta property="og:title" content="꿈의 여행 · Dream Travel">
+<title>꿈’s 여행기</title>
+<meta name="description" content="꿈’s 여행기 · 생생하게 꿈꾸면 이루어지는 여행, 이미 다녀온 듯 준비하는 기록. 중국·상하이, 카자흐스탄 알마티와 아스타나, 2027 유럽 현대미술 투어, 남유럽 4개국 50일, 2027 박람회, 가고 싶은 곳 위시리스트(핀란드 디너 데이트·일본 FERNANDA 애플), 포르투갈·스페인 9박 10일, 그리고 서울·부산 국내 맛집 10곳까지 지도와 함께 챕터로 정리했습니다.">
+<meta property="og:title" content="꿈’s 여행기 · Dream Travel">
 <meta property="og:description" content="생생하게 꿈꾸면 이루어지는 여행. 챕터로 정리한 여행 계획과 현지 메모.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="#" data-home>✈️ 꿈의 여행 <small>DREAM TRAVEL</small></a>
+    <a class="brand" href="#" data-home>✈️ 꿈’s 여행기 <small>DREAM TRAVEL</small></a>
     <div class="top-acts">
+      <button class="icon-btn memo-btn" id="memoBtn" type="button" aria-label="메모" title="메모 — 지금 보는 챕터 이름이 붙어요" aria-haspopup="dialog">📝<span class="memo-n" id="memoBadge" hidden>0</span></button>
       <button class="icon-btn" id="searchBtn" type="button" aria-label="검색" title="검색 (Ctrl/⌘ + K)">⌕</button>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="어둡게 보기">☾</button>
     </div>
@@ -36,9 +38,10 @@
 </main>
 
 <footer>
-  <p>꿈의 여행 · 공개용 여행 노트. 개인정보(이름·연락처·주소·예약번호)와 개인 사진은 담지 않았습니다.</p>
+  <p>꿈’s 여행기 · 공개용 여행 노트. 개인정보(이름·연락처·주소·예약번호)와 개인 사진은 담지 않았습니다.</p>
   <p>가격·운영시간·행사 일정은 조사 시점(2026년 11~12월) 기준이며, 결제·예약 전에 공식 사이트에서 한 번 더 확인하세요.</p>
-  <p>마지막 업데이트 2026년 12월 4일.</p>
+  <p>지도 © OpenStreetMap 기여자 · Leaflet. 메모는 이 브라우저(localStorage)에만 저장됩니다.</p>
+  <p>마지막 업데이트 2026년 12월 6일.</p>
 </footer>
 
 <button class="to-top" id="toTop" type="button" aria-label="맨 위로">↑</button>
@@ -50,6 +53,36 @@
   </div>
 </div>
 
+<div class="memo" id="memo" role="dialog" aria-modal="true" aria-label="메모" aria-hidden="true">
+  <div class="memo-panel">
+    <div class="memo-head">
+      <h2>📝 메모</h2>
+      <span class="memo-sum" id="memoSum"></span>
+      <button class="memo-x" id="memoClose" type="button" aria-label="닫기" title="닫기">✕</button>
+    </div>
+    <div class="memo-where"><span>📍 지금 화면</span><b id="memoWhere"></b></div>
+    <textarea class="memo-input" id="memoInput" rows="3" autocomplete="off" spellcheck="false" placeholder="고칠 점이나 더할 내용을 적어 주세요. 예: 부산 치킨버거클럽 브레이크 시간 다시 확인"></textarea>
+    <div class="memo-btns">
+      <button class="memo-btn primary" id="memoAdd" type="button">추가</button>
+      <button class="memo-btn" id="memoCancel" type="button" hidden>취소</button>
+      <button class="memo-btn" id="memoCopy" type="button">📋 전체 복사</button>
+      <span class="memo-tip" id="memoTip"></span>
+    </div>
+    <div class="memo-fb" id="memoFb" hidden>
+      <label for="memoFbText">자동 복사가 막혀 있어요 — 아래 글을 길게 눌러 복사해 주세요</label>
+      <textarea id="memoFbText" rows="6" readonly></textarea>
+    </div>
+    <div class="memo-list" id="memoList"></div>
+    <div class="memo-foot">
+      <span>이 브라우저에만 저장돼요 · 새로고침해도 남아요</span>
+      <button class="memo-clear" id="memoClear" type="button">전체 비우기</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/leaflet/leaflet.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/map.js"></script>
+<script src="assets/memo.js"></script>
 </body>
 </html>
