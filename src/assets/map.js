@@ -292,6 +292,10 @@
     setFilter(startChip ? startChip.getAttribute("data-fit") : "seoul", true);
     pinScale();
     map.on("zoomend", pinScale);
+    map.on("click", closeSheet);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && sheet && !sheet.hidden) closeSheet();
+    });
     setTimeout(function () { map.invalidateSize(); pinScale(); }, 80);
   }
 
