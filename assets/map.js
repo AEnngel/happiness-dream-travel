@@ -241,7 +241,7 @@
       return;
     }
     map = L.map(el, {
-      zoomControl: true,
+      zoomControl: false,
       scrollWheelZoom: false,
       tap: true,
       attributionControl: true,
@@ -249,6 +249,7 @@
       maxZoom: 18
     });
     map.attributionControl.setPrefix("");
+    L.control.zoom({ position: "topright" }).addTo(map);
     map.setView([37.5665, 126.978], 11, { animate: false });
 
     var tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
