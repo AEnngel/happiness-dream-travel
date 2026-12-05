@@ -51,7 +51,7 @@
   /* ── 지금 보고 있는 챕터 ─────────────────────────────── */
   function currentChapter() {
     var on = document.querySelector(".chapter.is-on");
-    if (!on) return { emoji: "🏠", title: "꿈’s 여행기" };
+    if (!on) return { emoji: "🏠", title: "김몽’s 여행기" };
     return {
       emoji: on.getAttribute("data-emoji") || "",
       title: on.getAttribute("data-title") || on.id
@@ -196,7 +196,7 @@
   /* ── 복사 ─────────────────────────────────────────────── */
   function copyText() {
     if (!memos.length) return "";
-    var out = ["📝 꿈’s 여행기 메모 " + memos.length + "건 · " + stampFull(Date.now()) + " 복사", ""];
+    var out = ["📝 김몽’s 여행기 메모 " + memos.length + "건 · " + stampFull(Date.now()) + " 복사", ""];
     memos.forEach(function (m, i) {
       out.push((i + 1) + ") " + stamp(m.at) + (m.tag ? " · " + clean(m.tag) : ""));
       String(m.text || "").split("\n").forEach(function (line) { out.push("   " + line); });

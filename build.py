@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""꿈’s 여행기 정적 사이트 빌드 — src/ 조각을 index.html로 합칩니다."""
+"""김몽’s 여행기 정적 사이트 빌드 — src/ 조각을 index.html로 합칩니다."""
 import pathlib
 import re
 import shutil
@@ -8,7 +8,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 SRC = ROOT / "src"
 
 CHAPTERS = [
-    ("home", "🏠", "홈", "꿈’s 여행기", "#2f6b5f"),
+    ("home", "🏠", "홈", "김몽’s 여행기", "#2f6b5f"),
     ("ch1", "🇨🇳", "중국", "챕터 1 · 다음 중국 여행 가이드", "#c94f43"),
     ("ch2", "🥟", "상하이", "챕터 2 · 상하이 3박 4일 기록과 중국어", "#c07a33"),
     ("ch3", "🇰🇿", "카자흐스탄", "챕터 3 · 2027 카자흐스탄 알마티·아스타나", "#2f8fa4"),

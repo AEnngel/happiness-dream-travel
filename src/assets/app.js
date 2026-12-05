@@ -54,7 +54,7 @@
     });
     var active = document.getElementById(id);
     var title = active ? active.getAttribute("data-title") : null;
-    document.title = (id === "home" || !title) ? "꿈’s 여행기" : title + " · 꿈’s 여행기";
+    document.title = (id === "home" || !title) ? "김몽’s 여행기" : title + " · 김몽’s 여행기";
     if (push !== false) {
       var h = id === "home" ? "" : "#" + id;
       if (location.hash !== h) history.replaceState(null, "", h || location.pathname + location.search);
