@@ -48,7 +48,7 @@
       lat: 37.5568, lng: 126.9255, cat: "밀크티·생과일 티 · 홍대",
       hours: "평일 10:00—23:00 · 토·일 10:00—02:00", price: "버블 블랜드 7,900원 · 밀크티 4,900원~",
       book: "예약 없음 · 현장 주문 (당도·얼음 선택)",
-      place: "https://map.kakao.com/?q=ARTEASG+%EC%95%84%ED%8B%B0+%ED%99%8D%EB%8C%80%EC%A0%90" },
+      place: "https://map.naver.com/p/search/ARTEASG%20%EC%95%84%ED%8B%B0%20%ED%99%8D%EB%8C%80%EC%A0%90" },
     { no: 9, card: "p9", name: "토마라멘 용산본점", gu: "용산구", region: "서울",
       lat: 37.540322, lng: 126.967710, cat: "토마토 라멘 · 원효로",
       hours: "평일 11:00—20:30 · 주말 11:30—21:00", price: "토마토라멘 11,000원",
