@@ -459,7 +459,7 @@ footer p { margin: 4px 0; }
 }
 .map-sheet[hidden] { display: none; }
 
-/* 넓게 볼 때의 묶음 배지 (서울 9곳 / 부산 1곳) */
+/* 넓게 볼 때의 묶음 배지 (서울 10곳 / 부산 1곳) */
 .rpin { background: none; border: 0; display: grid; place-items: center; }
 .rpin > span {
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
