@@ -1,8 +1,9 @@
 /* ── 🍽️ 국내 맛집 지도 ─────────────────────────────────────────────
-   챕터 9의 12곳을 실제 좌표로 찍고, 구(지역구)별 필터·색으로 나눕니다.
+   챕터 9의 18곳을 실제 좌표로 찍고, 구(지역구)별 필터·색으로 나눕니다.
    핀을 누르면 지도 아래 카드 시트에 요약과 카카오맵 길찾기가 열립니다.
    좌표: 2026-12-06 카카오맵 / 구글 지도 기준, 2026-12-16 마포구 아티스지 추가(동교동 170-11 = 어울마당로 153-1 좌표). 가게 정보는 국내 전부 카카오맵. 타일: OpenStreetMap.
    2026-12-18 용산구 양도락 추가(카카오맵 장소 1296085141, 37.52437, 126.95977).
+   2026-12-18 서울 데이트 카페 6곳(13~18번) 추가 — 카카오맵 장소 좌표 그대로, 송파구·서대문구·성동구 색을 더했습니다.
    ─────────────────────────────────────────────────────────────────── */
 (function () {
   "use strict";
@@ -13,6 +14,9 @@
     "마포구": "#c2437f",
     "용산구": "#7b5bb8",
     "영등포구": "#2f8f5b",
+    "송파구": "#2f8f8f",
+    "서대문구": "#8a5f3a",
+    "성동구": "#7a8b2f",
     "부산진구": "#c08a1e"
   };
 
@@ -65,7 +69,31 @@
     { no: 12, card: "p12", name: "양도락", gu: "용산구", region: "서울",
       lat: 37.524367, lng: 126.959775, cat: "양꼬치 · 훠궈 무한리필 · 이촌동",
       hours: "화~일 14:00—01:00 · 월 16:00—01:00", price: "꼬치 250g 18,000원~ · 2인분 이상 훠궈 서비스",
-      book: "예약 가능 · 02-749-9888", place: "https://place.map.kakao.com/1296085141" }
+      book: "예약 가능 · 02-749-9888", place: "https://place.map.kakao.com/1296085141" },
+    { no: 13, card: "p13", name: "아이스버그 라운지", gu: "영등포구", region: "서울",
+      lat: 37.514761, lng: 126.890906, cat: "디저트·시그니처 커피 + 칵테일바 · 문래창작촌",
+      hours: "화~일 12:00—24:00 (라스트오더 23:30) · 월 휴무", price: "디 아이스버그 8,000원 · 티라미수 10,000원",
+      book: "예약 없음 · 주말 오후 대기", place: "http://place.map.kakao.com/1354591213" },
+    { no: 14, card: "p14", name: "파사도 망원", gu: "마포구", region: "서울",
+      lat: 37.555787, lng: 126.905568, cat: "갤러리 카페 · 시즌 전시 · 망원동",
+      hours: "매일 12:00—23:00 · 브레이크 없음 · 연중무휴", price: "파사도슈페너 7,500원 · 파사도라떼 6,000원",
+      book: "예약 없음 · 건물 앞 공영주차장", place: "http://place.map.kakao.com/739373855" },
+    { no: 15, card: "p15", name: "피롤츠커피하우스 숙대입구역점", gu: "용산구", region: "서울",
+      lat: 37.542970, lng: 126.972245, cat: "옛 다방 감성 · 비엔나커피 · 갈월동",
+      hours: "매일 11:30—22:00 · 연중무휴", price: "비엔나커피 7,000원 · 카라멜 푸딩 8,500원",
+      book: "예약 없음", place: "http://place.map.kakao.com/901457736" },
+    { no: 16, card: "p16", name: "프랭크커핀바 잠실점", gu: "송파구", region: "서울",
+      lat: 37.509281, lng: 127.110851, cat: "에스프레소바 · 크로플 · 송리단길",
+      hours: "월~금 12:00—22:00 · 토·일 11:00—22:00 (라스트오더 21:30)", price: "프랭크커피 6,000원 · 피스타치오 티라미수 9,000원",
+      book: "예약 없음 · 주차 불가 · 반려견 동반", place: "http://place.map.kakao.com/2074695875" },
+    { no: 17, card: "p17", name: "카페 모래내 1번지", gu: "서대문구", region: "서울",
+      lat: 37.569791, lng: 126.913351, cat: "프릳츠 원두 · 수제 디저트 · 남가좌동",
+      hours: "화~일 11:00—21:30 (라스트오더 21:20) · 월 휴무", price: "아메리카노 4,000원 · 브라운치즈 크로플 10,800원",
+      book: "예약 없음 · 주차 12대", place: "http://place.map.kakao.com/651160633" },
+    { no: 18, card: "p18", name: "갈십리", gu: "성동구", region: "서울",
+      lat: 37.558925, lng: 127.040446, cat: "앤틱 디저트 카페 · 1·2층 · 행당동",
+      hours: "매일 10:30—22:30 · 연중무휴", price: "커스터드 푸딩 6,000원 · 밀크티 바스크 7,500원",
+      book: "예약 없음 · 생크림 케이크만 사전 예약", place: "http://place.map.kakao.com/231920851" }
   ];
 
   var el = document.getElementById("travelMap");
@@ -115,6 +143,29 @@
     return PLACES.filter(function (p) { return p.gu === key; });
   }
 
+  /* 지금 필터의 핵만 남기고 나머지는 흐리게 (핀이 다시 붙은 뒤에도 다시 적용) */
+  function applyDim() {
+    var ids = selected(current).map(function (p) { return p.no; });
+    markers.forEach(function (m) {
+      if (!m.el) m.el = m.m.getElement();
+      if (m.el) m.el.classList.toggle("is-dim", ids.indexOf(m.p.no) === -1);
+    });
+  }
+
+  /* 필터에 맞춰 화면을 맞춘다 (처음 걸 때는 지도 크기가 잡힌 뒤에 불러야 함) */
+  function fitCurrent(animate) {
+    if (!map) return;
+    var sel = selected(current);
+    if (!sel.length) return;
+    if (sel.length === 1) {
+      map.setView([sel[0].lat, sel[0].lng], 16, { animate: !!animate });
+    } else {
+      map.fitBounds(L.latLngBounds(sel.map(function (p) { return [p.lat, p.lng]; })),
+        { padding: [26, 26], maxZoom: 15, animate: !!animate });
+    }
+    setTimeout(pinScale, 60);
+  }
+
   function closeSheet() {
     openNo = 0;
     if (sheet) { sheet.hidden = true; sheet.innerHTML = ""; }
@@ -154,7 +205,8 @@
   /* 넓게 볼 때(전체)는 개별 핀 대신 서울·부산 묶음 배지를 보여 준다 */
   function regionMode() {
     if (!map) return;
-    var far = map.getZoom() <= 10;
+    /* 서울 17곳이면 가좌~송파를 담을 때 줌 10이 한계라, 핀은 줌 10까지 보여 준다 */
+    var far = map.getZoom() <= 9;
     el.classList.toggle("is-region", far);
     if (far) closeSheet();
     markers.forEach(function (m) {
@@ -166,6 +218,7 @@
         m.el = m.m.getElement();
       }
     });
+    if (!far) applyDim();
     regions.forEach(function (r) {
       if (far && !map.hasLayer(r.m)) r.m.addTo(map);
       if (!far && map.hasLayer(r.m)) map.removeLayer(r.m);
@@ -230,10 +283,7 @@
       }
     });
     var sel = selected(key);
-    var ids = sel.map(function (p) { return p.no; });
-    markers.forEach(function (m) {
-      if (m.el) m.el.classList.toggle("is-dim", ids.indexOf(m.p.no) === -1);
-    });
+    applyDim();
     closeSheet();
     if (noMove || !sel.length) return;
     if (sel.length === 1) {
@@ -281,7 +331,7 @@
     });
 
     regions = [
-      { key: "seoul", label: "서울 10곳", lat: 37.5665, lng: 126.9780, color: "#8a8175" },
+      { key: "seoul", label: "서울 17곳", lat: 37.5665, lng: 126.9780, color: "#8a8175" },
       { key: "부산진구", label: "부산 1곳", lat: 35.1524, lng: 129.0662, color: "#c08a1e" }
     ].map(function (r) {
       var icon = L.divIcon({
@@ -303,6 +353,19 @@
     chips.forEach(function (c) { if (c.classList.contains("is-on")) startChip = c; });
     setFilter(startChip ? startChip.getAttribute("data-fit") : "seoul", true);
     pinScale();
+
+    /* 챕터가 막 열려 지도 칸이 아직 0크기일 수 있어, 크기가 잡힌 뒤에 한 번 맞춘다 */
+    function bootFit(tries) {
+      if (!map) return;
+      var r = el.getBoundingClientRect();
+      if (r.width < 60 || r.height < 60) {
+        if (tries > 0) setTimeout(function () { bootFit(tries - 1); }, 120);
+        return;
+      }
+      map.invalidateSize();
+      fitCurrent(false);
+    }
+    bootFit(20);
     map.on("zoomend", pinScale);
     map.on("click", closeSheet);
     document.addEventListener("keydown", function (e) {
@@ -319,6 +382,7 @@
       setTimeout(function () { if (map) { map.invalidateSize(); setFilter(current); } }, 60);
     } else {
       map.invalidateSize();
+      if (map.getZoom() <= 10) fitCurrent(false);
       setFilter(current, true);
     }
   });
