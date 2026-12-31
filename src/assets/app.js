@@ -77,6 +77,13 @@
     show("home");
   });
 
+  function anchorChapter(h) {
+    if (!h || ids().indexOf(h) > -1) return null;
+    var t = document.getElementById(h);
+    var ch = t && t.closest ? t.closest(".chapter") : null;
+    return ch && ids().indexOf(ch.id) > -1 ? ch.id : null;
+  }
+
   function fromHash() {
     var h = (location.hash || "").replace(/^#/, "");
     if (!h) {
@@ -84,10 +91,23 @@
       try { last = localStorage.getItem(STORE_LAST); } catch (e) {}
       return last && ids().indexOf(last) > -1 ? last : "home";
     }
-    return ids().indexOf(h) > -1 ? h : "home";
+    if (ids().indexOf(h) > -1) return h;
+    return anchorChapter(h) || "home";
   }
 
-  window.addEventListener("hashchange", function () { show(fromHash(), false); });
+  window.addEventListener("hashchange", function () {
+    var h = (location.hash || "").replace(/^#/, "");
+    var t = h && ids().indexOf(h) === -1 ? document.getElementById(h) : null;
+    var on = t && t.closest ? t.closest(".chapter.is-on") : null;
+    if (on) {
+      /* 같은 챕터 안의 카드·섹션 앵커(#c1-5-...)는 홈으로 보내지 않고 그 자리로 스크롤 */
+      var y = t.getBoundingClientRect().top + window.pageYOffset - 104;
+      window.scrollTo({ top: y, behavior: "smooth" });
+      history.replaceState(null, "", "#" + on.id);
+      return;
+    }
+    show(fromHash(), false);
+  });
 
   /* ── build TOC ─────────────────────────────────────── */
   function slug(s) {
@@ -265,5 +285,25 @@
   if (ids().indexOf((location.hash || "").slice(1)) > -1) {
     window.addEventListener("load", function () { window.scrollTo(0, 0); });
     setTimeout(function () { window.scrollTo(0, 0); }, 120);
+  }
+
+  /* 카드·섹션 앵커로 바로 열렸을 때도 그 챕터에서 그 자리로 (늦게 자리 잡는 이미지·목차 높이까지 맞추려고 몇 번 더) */
+  var bootAnchor = (location.hash || "").slice(1);
+  var bootChap = anchorChapter(bootAnchor);
+  if (bootChap) {
+    var jumpToBoot = function () {
+      var t = document.getElementById(bootAnchor);
+      if (!t) return;
+      var y = t.getBoundingClientRect().top + window.pageYOffset - 104;
+      window.scrollTo({ top: y, behavior: "auto" });
+    };
+    setTimeout(function () {
+      jumpToBoot();
+      history.replaceState(null, "", "#" + bootChap);
+    }, 160);
+    setTimeout(jumpToBoot, 650);
+    setTimeout(jumpToBoot, 1300);
+    setTimeout(jumpToBoot, 2200);
+    window.addEventListener("load", jumpToBoot);
   }
 })();
